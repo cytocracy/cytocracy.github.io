@@ -10,7 +10,7 @@ const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v
     let i = 0;
     const tick = () => {
       el.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(tick, text[i - 1] === ' ' ? 220 : 70 + Math.random() * 90);
+      if (i < text.length) setTimeout(tick, /\s/.test(text[i - 1]) ? 220 : 70 + Math.random() * 90);
     };
     setTimeout(tick, 500);
   }
