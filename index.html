@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theo Parker — Engineering</title>
+  <meta name="description" content="Avionics, embedded firmware, RF and controls work by Theo Parker.">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="landing" aria-label="Theo Parker">
+  <div class="landing-text">
+    <div class="boot caps" aria-hidden="true">
+      <div>&gt; session start</div>
+      <div>&gt; link <span style="color:var(--success)">● healthy</span></div>
+    </div>
+    <h1 class="typed"><span id="typed" data-text="Theo Parker">Theo Parker</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="caps landing-sub">Electrical engineering &amp; computer science · UC Berkeley</p>
+    <a class="scroll caps" href="#work">Scroll ↓</a>
+  </div>
+  <figure class="landing-photo">
+    <img src="img/headshot.jpg" alt="Theo Parker" width="933" height="1400">
+  </figure>
+</section>
+
+<main id="work">
+
+<section class="intro">
+  <p class="lede">EECS at Berkeley. I design rocket engine avionics with STAR, do control research in the MPC Lab, and build cool projects for fun.</p>
+  <div class="links">
+    <a class="ctl" href="https://github.com/cytocracy">GitHub</a>
+    <a class="ctl" href="mailto:theo.parker@berkeley.edu">Email</a>
+  </div>
+</section>
+
+<article class="project" id="star-protocol" style="--accent: var(--fuel)">
+  <header>
+    <span class="caps">STAR</span>
+    <h2>DAQ communication protocol</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>I designed the wire protocol between the ESP32-S3 sensor and actuator boards on the liquid rocket engine at STAR (Space Technologies and Rocketry) and the ground DAQ server. One C++ library is compiled into both the firmware and the server, so the two sides cannot drift apart.</p>
+      <ul>
+        <li>Packed binary over UDP/Ethernet: a 6-byte header, a typed body, and 512 bytes at most.</li>
+        <li>Chunked sensor data, so one packet carries several timestamped readings for each sensor.</li>
+        <li>Safety built into the protocol: abort and clear-abort, plus a board-to-board abort when the server link drops.</li>
+        <li>It grew from my original 9 packet types to 17 as the team built on it.</li>
+      </ul>
+    </div>
+    <figure class="visual">
+      <span class="caps">Sensor packet</span>
+      <div class="packet" id="packet"></div>
+      <div class="packet-legend" id="packet-legend"></div>
+    </figure>
+  </div>
+  <figure class="wide diagram">
+    <span class="caps">System</span>
+    <svg viewBox="0 0 1100 350" role="img" aria-label="Boards and DAQ server sharing one protocol library over UDP"><defs><marker id="ah-proto" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="bx hl" x="40" y="20" width="210" height="46"/><text class="t" x="54" y="40.0">Pressure transducer board</text><text class="s hl" x="54" y="58.0">ESP32-S3 · daq-protocol</text><polyline class="w" points="250,43 330,43"/><rect class="bx hl" x="40" y="82" width="210" height="46"/><text class="t" x="54" y="102.0">Load cell board</text><text class="s hl" x="54" y="120.0">ESP32-S3 · daq-protocol</text><polyline class="w" points="250,105 330,105"/><rect class="bx hl" x="40" y="144" width="210" height="46"/><text class="t" x="54" y="164.0">RTD board</text><text class="s hl" x="54" y="182.0">ESP32-S3 · daq-protocol</text><polyline class="w" points="250,167 330,167"/><rect class="bx hl" x="40" y="206" width="210" height="46"/><text class="t" x="54" y="226.0">Thermocouple board</text><text class="s hl" x="54" y="244.0">ESP32-S3 · daq-protocol</text><polyline class="w" points="250,229 330,229"/><rect class="bx hl" x="40" y="268" width="210" height="46"/><text class="t" x="54" y="288.0">Actuator board</text><text class="s hl" x="54" y="306.0">ESP32-S3 · daq-protocol</text><polyline class="w" points="250,291 330,291"/><polyline class="w" points="330,43 330,291"/><polyline class="w" points="330,167 410,167" marker-end="url(#ah-proto)"/><polyline class="w dash" points="22,43 22,291"/><polyline class="w dash" points="22,43 40,43"/><polyline class="w dash" points="22,105 40,105"/><polyline class="w dash" points="22,167 40,167"/><polyline class="w dash" points="22,229 40,229"/><polyline class="w dash" points="22,291 40,291"/><text class="s" x="22" y="336" text-anchor="start">board ↔ board: NO_CONNECTION_ABORT when the server link drops</text><rect class="bx" x="410" y="144" width="170" height="46"/><text class="t" x="424" y="164.0">Ethernet switch</text><text class="s" x="424" y="182.0">UDP</text><polyline class="w" points="580,155 800,155" marker-end="url(#ah-proto)"/><text class="s" x="690" y="145" text-anchor="middle">sensor data · heartbeats</text><polyline class="w" points="800,180 580,180" marker-end="url(#ah-proto)"/><text class="s" x="690" y="200" text-anchor="middle">config · commands · abort</text><rect class="bx hl" x="800" y="110" width="280" height="114"/><text class="t" x="814" y="155.0">DAQ server</text><text class="s hl" x="814" y="173.0">C++ · links daq-protocol</text><text class="s" x="814" y="189.0">state machine · logging · console</text></svg>
+  </figure>
+</article>
+
+<article class="project" id="star-firmware" style="--accent: var(--fuel)">
+  <header>
+    <span class="caps">STAR</span>
+    <h2>Avionics firmware</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>Firmware for the engine's ESP32-S3 sensor and actuator boards. I wrote the board state machine (waiting for config, connection loss and the abort sequence) and split each board's single blocking loop into two FreeRTOS tasks.</p>
+      <ul>
+        <li>If the server goes quiet, the designated abort controller vents everything, checks the pressure transducers, then closes the valves and tells every board the abort is done. The other boards follow it.</li>
+        <li>The state machine is plain C++ with no hardware attached, so 106 host tests drive real abort sequences through the same code the boards run.</li>
+        <li>Sampling and networking run on separate cores. Collecting a chunk used to block the network for up to 1.25 s and let heartbeats go silent.</li>
+        <li>Every data-ready wait times out, a dead ADC is re-initialised, and a 5 s task watchdog reboots a hung board with its valves held where they were.</li>
+      </ul>
+    </div>
+    <figure class="visual diagram">
+      <span class="caps">Board states</span>
+      <svg class="sm" viewBox="-10 -10 612 556" role="img" aria-label="Board state machine: waiting for server, active, connection loss, and the abort sequence"><defs><marker id="ah-sm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="bx" x="0" y="0" width="200" height="52"/><text class="t" x="14" y="23.0">Waiting for server</text><text class="s" x="14" y="41.0">SETUP</text><rect class="bx ok" x="330" y="0" width="200" height="52"/><text class="t" x="344" y="23.0">Active</text><text class="s ok" x="344" y="41.0">streaming · commands</text><polyline class="w" points="200,26 330,26" marker-end="url(#ah-sm)"/><text class="s" x="265" y="18" text-anchor="middle">config</text><rect class="bx warn" x="330" y="110" width="200" height="52"/><text class="t" x="344" y="133.0">Connection loss</text><text class="s warn" x="344" y="151.0">server silent</text><polyline class="w" points="410,52 410,110" marker-end="url(#ah-sm)"/><text class="s" x="402" y="86" text-anchor="end">no heartbeat 5 s</text><polyline class="w" points="450,110 450,52" marker-end="url(#ah-sm)"/><text class="s" x="458" y="86" text-anchor="start">heartbeat</text><rect class="bx bad" x="330" y="220" width="200" height="52"/><text class="t" x="344" y="243.0">No-connection abort</text><text class="s bad" x="344" y="261.0">vent all · ping PTs</text><polyline class="w" points="430,162 430,220" marker-end="url(#ah-sm)"/><text class="s" x="438" y="196" text-anchor="start">10 s · controller</text><rect class="bx bad" x="0" y="220" width="200" height="52"/><text class="t" x="14" y="243.0">Follower</text><text class="s bad" x="14" y="261.0">obey the controller</text><polyline class="w" points="330,136 100,136 100,220" marker-end="url(#ah-sm)"/><text class="s" x="215" y="128" text-anchor="middle">10 s · other boards</text><rect class="bx bad" x="330" y="330" width="200" height="52"/><text class="t" x="344" y="353.0">PT abort</text><text class="s bad" x="344" y="371.0">wait for pressure drop</text><polyline class="w" points="430,272 430,330" marker-end="url(#ah-sm)"/><text class="s" x="438" y="306" text-anchor="start">PTs reporting</text><rect class="bx bad" x="0" y="330" width="200" height="52"/><text class="t" x="14" y="353.0">No-PT abort</text><text class="s bad" x="14" y="371.0">vent, then wait</text><polyline class="w" points="330,246 260,246 260,356 200,356" marker-end="url(#ah-sm)"/><text class="s" x="268" y="300" text-anchor="start">no PT data</text><text class="s" x="268" y="315" text-anchor="start">after 2 s</text><rect class="bx bad" x="165" y="440" width="200" height="52"/><text class="t" x="179" y="463.0">Abort finished</text><text class="s bad" x="179" y="481.0">closed · ABORT_DONE</text><polyline class="w" points="430,382 430,466 365,466" marker-end="url(#ah-sm)"/><text class="s" x="438" y="420" text-anchor="start">pressure low</text><text class="s" x="438" y="435" text-anchor="start">or 10 s</text><polyline class="w" points="100,382 100,466 165,466" marker-end="url(#ah-sm)"/><text class="s" x="108" y="420" text-anchor="start">10 s</text><polyline class="w" points="265,492 265,516 582,516 582,26 530,26" marker-end="url(#ah-sm)"/><text class="s" x="424" y="534" text-anchor="middle">CLEAR_ABORT → Active</text></svg>
+    </figure>
+  </div>
+  <figure class="wide diagram">
+    <span class="caps">Two tasks</span>
+    <svg viewBox="-10 -10 1070 366" role="img" aria-label="Two FreeRTOS tasks pinned to separate cores, joined by queues, both watched by the task watchdog"><defs><marker id="ah-rtos" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="rg" x="400" y="16" width="290" height="110"/><text class="lb" x="400" y="8" text-anchor="start">Core 0</text><rect class="rg" x="400" y="236" width="290" height="110"/><text class="lb" x="400" y="228" text-anchor="start">Core 1</text><rect class="bx" x="0" y="40" width="150" height="64"/><text class="t" x="14" y="69.0">DAQ server</text><text class="s" x="14" y="87.0">UDP</text><rect class="bx" x="200" y="40" width="160" height="64"/><text class="t" x="214" y="69.0">W5500</text><text class="s" x="214" y="87.0">Ethernet · SPI</text><rect class="bx hl" x="420" y="32" width="250" height="80"/><text class="t" x="434" y="60.0">Network task</text><text class="s hl" x="434" y="78.0">every packet, every 1 ms</text><text class="s" x="434" y="94.0">heartbeats · sends · OTA gate</text><polyline class="w" points="150,72 200,72" marker-start="url(#ah-rtos)" marker-end="url(#ah-rtos)"/><polyline class="w" points="360,72 420,72" marker-start="url(#ah-rtos)" marker-end="url(#ah-rtos)"/><rect class="bx" x="200" y="260" width="160" height="64"/><text class="t" x="214" y="289.0">ADS1262 ADC</text><text class="s" x="214" y="307.0">SPI · data ready</text><rect class="bx hl" x="420" y="252" width="250" height="80"/><text class="t" x="434" y="280.0">ADC task</text><text class="s hl" x="434" y="298.0">DRDY timeout · re-init</text><text class="s" x="434" y="314.0">batches chunks</text><polyline class="w" points="360,292 420,292" marker-end="url(#ah-rtos)"/><polyline class="w hl" points="490,252 490,112" marker-end="url(#ah-rtos)"/><text class="s hl" x="498" y="172" text-anchor="start">chunks</text><text class="s" x="498" y="188" text-anchor="start">drop-oldest queue</text><polyline class="w hl" points="636,112 636,252" marker-end="url(#ah-rtos)"/><text class="s hl" x="644" y="172" text-anchor="start">commands</text><text class="s" x="644" y="188" text-anchor="start">config queue</text><rect class="bx warn" x="820" y="150" width="220" height="64"/><text class="t" x="834" y="179.0">Task watchdog</text><text class="s warn" x="834" y="197.0">5 s · reboot if hung</text><polyline class="w dash" points="670,72 930,72 930,150" marker-end="url(#ah-rtos)"/><polyline class="w dash" points="670,292 930,292 930,214" marker-end="url(#ah-rtos)"/></svg>
+    <p class="note">Sensor boards. The actuator board uses the same split, with a 1 ms control task owning the state machine and every output pin.</p>
+  </figure>
+</article>
+
+<article class="project" id="star-video" style="--accent: var(--fuel)">
+  <header>
+    <span class="caps">STAR</span>
+    <h2>Live video link</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>The test stand's video transmitter and receiver only had Windows tools, so I wrote macOS software for them from scratch: a user-space USB driver, a low-latency decoder and a link dashboard. It is wired into the DAQ console next to the sensor data.</p>
+      <ul>
+        <li>No kernel driver. I rebuilt the USB transport and RF tuning from the vendor's Windows driver.</li>
+        <li>Each frame is shown the moment it is complete, instead of waiting on timestamps.</li>
+        <li>A link monitor detects each failure state and recovers on its own.</li>
+      </ul>
+    </div>
+    <figure class="visual">
+      <span class="caps">Link states</span>
+      <div class="ladder">
+        <div><span class="dot" style="background:var(--ink-4)"></span>No receiver<span>reopen, with back-off</span></div>
+        <div><span class="dot" style="background:var(--danger)"></span>No signal<span>retune after 8 s</span></div>
+        <div><span class="dot" style="background:var(--danger)"></span>Signal, can't decode<span>retune after 8 s</span></div>
+        <div><span class="dot" style="background:var(--warning)"></span>Locked, no data<span>restart stream, then reopen</span></div>
+        <div><span class="dot" style="background:var(--warning)"></span>Locked, no video<span>resync, then restart</span></div>
+        <div><span class="dot" style="background:var(--success)"></span>Receiving<span>—</span></div>
+      </div>
+    </figure>
+  </div>
+  <figure class="wide diagram">
+    <span class="caps">Architecture</span>
+    <svg viewBox="-20 0 1120 400" role="img" aria-label="Live video pipeline from camera to the DAQ console"><defs><marker id="ah-video" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="bx" x="0" y="20" width="170" height="56"/><text class="t" x="14" y="45.0">HDMI camera</text><text class="s" x="14" y="63.0">source</text><rect class="bx" x="250" y="20" width="200" height="56"/><text class="t" x="264" y="45.0">HV-320</text><text class="s" x="264" y="63.0">H.264 → DVB-T</text><rect class="bx" x="630" y="20" width="200" height="56"/><text class="t" x="644" y="45.0">UT-130</text><text class="s" x="644" y="63.0">USB receiver</text><text class="s" x="860" y="52" text-anchor="start">vendor software: Windows only</text><polyline class="w" points="170,48 250,48" marker-end="url(#ah-video)"/><polyline class="w" points="450,48 630,48" marker-end="url(#ah-video)"/><text class="s" x="540" y="38" text-anchor="middle">1280 MHz over the air</text><polyline class="w" points="730,76 730,118 105,118 105,160" marker-end="url(#ah-video)"/><rect class="rg" x="-12" y="136" width="1104" height="246"/><text class="lb" x="1080" y="154" text-anchor="end">User space</text><rect class="bx hl" x="0" y="160" width="210" height="64"/><text class="t" x="14" y="189.0">libusb driver</text><text class="s hl" x="14" y="207.0">hides_rx.c · tuning · mixer</text><rect class="bx hl" x="290" y="160" width="190" height="64"/><text class="t" x="304" y="189.0">TS demux</text><text class="s hl" x="304" y="207.0">Swift · align + demux</text><rect class="bx hl" x="560" y="160" width="200" height="64"/><text class="t" x="574" y="189.0">VideoToolbox</text><text class="s hl" x="574" y="207.0">decode, frame-as-ready</text><rect class="bx" x="840" y="160" width="230" height="64"/><text class="t" x="854" y="189.0">Viewer · DAQ console</text><text class="s" x="854" y="207.0">live video</text><polyline class="w" points="210,192 290,192" marker-end="url(#ah-video)"/><polyline class="w" points="480,192 560,192" marker-end="url(#ah-video)"/><polyline class="w" points="760,192 840,192" marker-end="url(#ah-video)"/><rect class="bx hl" x="0" y="300" width="210" height="64"/><text class="t" x="14" y="329.0">LinkMonitor</text><text class="s hl" x="14" y="347.0">classify · recover</text><polyline class="w" points="105,224 105,300" marker-start="url(#ah-video)" marker-end="url(#ah-video)"/><text class="s" x="117" y="258" text-anchor="start">status 1/s</text><text class="s" x="117" y="274" text-anchor="start">retune · restart · reopen</text><rect class="bx" x="290" y="300" width="190" height="64"/><text class="t" x="304" y="329.0">UDP out</text><text class="s" x="304" y="347.0">OBS · VLC · ffmpeg</text><rect class="bx" x="560" y="300" width="200" height="64"/><text class="t" x="574" y="329.0">AudioQueue</text><text class="s" x="574" y="347.0">audio</text><polyline class="w" points="385,224 385,300" marker-end="url(#ah-video)"/><polyline class="w" points="385,262 660,262 660,300" marker-end="url(#ah-video)"/></svg>
+  </figure>
+</article>
+
+<article class="project" id="mpc-msci" style="--accent: var(--gn2)">
+  <header>
+    <span class="caps">MPC Lab</span>
+    <h2>Safe-input set computation</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>Which inputs keep a constrained system safe, and how expensive is that question to answer online? I built a MATLAB pipeline that compares projecting future inputs out of the safe set against lifting them in. It times both an online safety check and a safety-filter QP.</p>
+    </div>
+    <div class="text">
+      <p>For a fixed horizon every choice of m gives the same safe inputs, so m only trades storage against online speed. In higher dimensions the best choice lies in between: keeping 14 of 20 inputs stores fewer rows and filters faster than either full projection or the fully lifted set.</p>
+    </div>
+  </div>
+  <div class="wide pair">
+    <figure class="sheets one">
+      <a href="img/msci-rq3a-chains-origin-N20.png" target="_blank" rel="noopener"><img class="invert" src="img/msci-rq3a-chains-origin-N20.png" alt="Six panels against inputs kept: rows stored, online LP and QP time, and offline build time, for state dimensions 2 through 6" loading="lazy"><span class="caps">Results</span></a>
+    </figure>
+    <figure class="math">
+      <span class="caps">Formulation</span>
+      <div class="eq"><var>𝒮</var><sub><var>N</var>,<var>m</var></sub> = Π<sub>(<var>x</var>, <var>u</var><sub>0</sub>, …, <var>u</var><sub><var>m</var>−1</sub>)</sub>(<var>ℒ</var><sub><var>N</var></sub>)</div>
+      <p class="eq-note">Keep the first <var>m</var> of <var>N</var> safe inputs.</p>
+      <div class="eq">rows(<var>m</var>) = <var>m</var>(<var>c</var><sub><var>x</var></sub> + <var>c</var><sub><var>u</var></sub>) + <var>f</var>(<var>𝒦</var><sub><var>N</var>−<var>m</var></sub>)</div>
+      <p class="eq-note">Lifted constraints plus the projected tail.</p>
+      <table class="result">
+        <thead><tr><th></th><th>rows</th><th>filter QP</th><th>offline</th></tr></thead>
+        <tbody>
+          <tr><td><var>m</var> = 6</td><td>378</td><td>45.7 ms</td><td>~660 s</td></tr>
+          <tr class="best"><td><var>m</var> = 14</td><td>222</td><td>9.1 ms</td><td>~0.5 s</td></tr>
+          <tr><td><var>m</var> = 20</td><td>286</td><td>16.7 ms</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="eq-note">Integrator chain, <var>n</var><sub><var>x</var></sub> = 6, <var>N</var> = 20, <var>𝒳</var><sub><var>f</var></sub> = {0}.</p>
+    </figure>
+  </div>
+</article>
+
+<article class="project" id="mpc-tire" style="--accent: var(--gn2)">
+  <header>
+    <span class="caps">MPC Lab</span>
+    <h2>Race car tire identification</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>I fitted a Pacejka magic-formula tire model to data from the Berkeley Autonomous Race Car, repeating runs across friction and load conditions. The fitted model feeds the vehicle model the car's MPC controllers plan with.</p>
+      <div class="readouts">
+        <div><span class="caps">B</span><div class="v">5.00</div></div>
+        <div><span class="caps">C</span><div class="v">1.67</div></div>
+        <div><span class="caps">μ</span><div class="v">0.92</div></div>
+      </div>
+    </div>
+    <figure class="visual">
+      <img class="invert" src="img/barc-tire-high.png" alt="Measured lateral force against slip angle, with the fitted magic-formula curve" loading="lazy">
+      <figcaption class="caps">Tire curve</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="project" id="dmx" style="--accent: var(--gse-low)">
+  <header>
+    <span class="caps">Board + firmware</span>
+    <h2>sACN → DMX512 node</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>A two-universe lighting node. I designed the board around a CH32V208 RISC-V microcontroller and wrote its bare-metal C firmware. It takes sACN over Ethernet and drives two DMX512 ports, and DIP switches set the universe live.</p>
+      <ul>
+        <li>Powered over USB-C or PoE, with each DMX output galvanically isolated.</li>
+        <li>Register-level drivers for DMX timing, Ethernet, the watchdog and fault reporting.</li>
+        <li>Multi-source priority and HTP merge, holding the last look when a source drops.</li>
+        <li>The parser and merge logic are hardware-free and tested on a laptop under sanitizers.</li>
+      </ul>
+    </div>
+    <figure class="visual">
+      <img src="img/dmx-board.png" alt="3D render of the DMX node board with two XLR outputs and an Ethernet jack" loading="lazy">
+    </figure>
+  </div>
+  <figure class="wide diagram">
+    <span class="caps">Firmware</span>
+    <svg viewBox="-10 0 1120 290" role="img" aria-label="DMX node firmware layers from Ethernet to the XLR outputs"><defs><marker id="ah-dmx" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="rg" x="370" y="30" width="400" height="104"/><text class="lb hl" x="370" y="20" text-anchor="start">Host-tested</text><rect class="bx" x="0" y="50" width="140" height="64"/><text class="t" x="14" y="79.0">Ethernet</text><text class="s" x="14" y="97.0">hw/eth · MAC</text><rect class="bx" x="180" y="50" width="150" height="64"/><text class="t" x="194" y="79.0">lwIP</text><text class="s" x="194" y="97.0">net · UDP multicast</text><rect class="bx hl" x="390" y="50" width="150" height="64"/><text class="t" x="404" y="79.0">sACN parser</text><text class="s hl" x="404" y="97.0">logic/sacn</text><rect class="bx hl" x="580" y="50" width="170" height="64"/><text class="t" x="594" y="79.0">Merge</text><text class="s hl" x="594" y="97.0">priority · HTP · hold</text><rect class="bx" x="800" y="50" width="150" height="64"/><text class="t" x="814" y="79.0">DMX driver</text><text class="s" x="814" y="97.0">hw/dmx · break, MAB</text><rect class="bx" x="990" y="50" width="110" height="64"/><text class="t" x="1004" y="79.0">XLR A / B</text><text class="s" x="1004" y="97.0">2 universes</text><polyline class="w" points="140,82 180,82" marker-end="url(#ah-dmx)"/><polyline class="w" points="330,82 390,82" marker-end="url(#ah-dmx)"/><polyline class="w" points="540,82 580,82" marker-end="url(#ah-dmx)"/><polyline class="w" points="750,82 800,82" marker-end="url(#ah-dmx)"/><polyline class="w" points="950,82 990,82" marker-end="url(#ah-dmx)"/><rect class="bx" x="0" y="210" width="140" height="64"/><text class="t" x="14" y="239.0">DIP switches</text><text class="s" x="14" y="257.0">hw/dip</text><rect class="bx hl" x="180" y="210" width="150" height="64"/><text class="t" x="194" y="239.0">Debounce</text><text class="s hl" x="194" y="257.0">logic/debounce</text><polyline class="w" points="140,242 180,242" marker-end="url(#ah-dmx)"/><polyline class="w" points="255,210 255,114" marker-end="url(#ah-dmx)"/><text class="s" x="265" y="168" text-anchor="start">universe → join group</text><polyline class="w" points="665,114 665,170 1045,170 1045,210" marker-end="url(#ah-dmx)"/><text class="s" x="860" y="162" text-anchor="middle">source count</text><rect class="bx" x="800" y="210" width="150" height="64"/><text class="t" x="814" y="239.0">Watchdog</text><text class="s" x="814" y="257.0">hw/fault · trap dump</text><rect class="bx hl" x="990" y="210" width="110" height="64"/><text class="t" x="1004" y="239.0">Status LEDs</text><text class="s hl" x="1004" y="257.0">logic/status</text></svg>
+  </figure>
+  <figure class="wide sheets">
+    <a href="img/dmx-sch-power.png" target="_blank" rel="noopener"><img src="img/dmx-sch-power.png" alt="Power schematic: USB-C and PoE inputs, protection, source OR-ing, 3.3 V LDO" loading="lazy"><span class="caps">Power</span></a>
+    <a href="img/dmx-sch-mcu.png" target="_blank" rel="noopener"><img src="img/dmx-sch-mcu.png" alt="MCU schematic around the CH32V208" loading="lazy"><span class="caps">MCU</span></a>
+    <a href="img/dmx-sch-dmx.png" target="_blank" rel="noopener"><img src="img/dmx-sch-dmx.png" alt="DMX port schematic: isolated supply, digital isolator, RS-485 transceiver and protection" loading="lazy"><span class="caps">DMX port</span></a>
+  </figure>
+</article>
+
+<article class="project" id="eos" style="--accent: var(--gse-mid)">
+  <header>
+    <span class="caps">Reverse engineering</span>
+    <h2>Eos DMX tap</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>ETC's Eos lighting software computes DMX levels even in Offline mode, but never puts them on the wire, so a packet sniffer sees nothing. I traced the output path through the binary to the one place every level is written, and tapped it live.</p>
+      <ul>
+        <li>Two routines write the output buffer, both through one shared store: the normal level path and a watermark injector that flashes the whole universe about once a minute.</li>
+        <li>A Frida gadget is injected at launch, which the app's own entitlements allow.</li>
+        <li>The tap hooks that shared store and reads each write's return address. Writes from the injector are dropped; real level changes are printed the frame they happen.</li>
+      </ul>
+    </div>
+    <figure class="visual capture">
+      <span class="caps">Captured fade</span>
+      <svg viewBox="0 0 508 300" role="img" aria-label="Captured DMX levels for addresses 142 to 144 fading up over five seconds"><line class="g" x1="44" x2="500" y1="264.0" y2="264.0"/><text class="ax" x="36" y="268.0" text-anchor="end">0</text><line class="g" x1="44" x2="500" y1="139.5" y2="139.5"/><text class="ax" x="36" y="143.5" text-anchor="end">128</text><line class="g" x1="44" x2="500" y1="16.0" y2="16.0"/><text class="ax" x="36" y="20.0" text-anchor="end">255</text><text class="ax" x="44.0" y="288" text-anchor="middle">0 s</text><text class="ax" x="126.9" y="288" text-anchor="middle">1 s</text><text class="ax" x="209.8" y="288" text-anchor="middle">2 s</text><text class="ax" x="292.7" y="288" text-anchor="middle">3 s</text><text class="ax" x="375.6" y="288" text-anchor="middle">4 s</text><text class="ax" x="458.5" y="288" text-anchor="middle">5 s</text><polyline class="tr" style="stroke:var(--lox)" points="44.0,264.0 63.9,264.0 63.9,263.0 65.9,263.0 65.9,262.1 67.8,262.1 67.8,260.1 69.8,260.1 69.8,259.1 71.8,259.1 71.8,258.2 73.7,258.2 73.7,257.2 75.8,257.2 75.8,255.2 77.8,255.2 77.8,254.3 79.7,254.3 79.7,253.3 81.7,253.3 81.7,252.3 83.8,252.3 83.8,251.4 85.7,251.4 85.7,249.4 87.8,249.4 87.8,248.4 89.8,248.4 89.8,247.5 91.7,247.5 91.7,246.5 93.7,246.5 93.7,244.5 95.6,244.5 95.6,243.6 97.6,243.6 97.6,242.6 99.7,242.6 99.7,241.6 101.7,241.6 101.7,240.7 103.6,240.7 103.6,238.7 105.6,238.7 105.6,237.7 107.8,237.7 107.8,236.8 109.6,236.8 109.6,235.8 111.6,235.8 111.6,233.9 113.5,233.9 113.5,232.9 115.5,232.9 115.5,231.9 117.5,231.9 117.5,230.9 119.4,230.9 119.4,230.0 121.4,230.0 121.4,228.0 123.3,228.0 123.3,227.0 125.3,227.0 125.3,226.1 127.2,226.1 127.2,225.1 129.1,225.1 129.1,224.1 131.1,224.1 131.1,222.2 133.0,222.2 133.0,221.2 135.0,221.2 135.0,220.2 137.0,220.2 137.0,219.3 139.0,219.3 139.0,218.3 141.0,218.3 141.0,216.3 142.9,216.3 142.9,215.4 145.0,215.4 145.0,214.4 146.9,214.4 146.9,213.4 148.9,213.4 148.9,211.5 150.9,211.5 150.9,210.5 152.9,210.5 152.9,209.5 154.8,209.5 154.8,208.6 156.8,208.6 156.8,207.6 158.7,207.6 158.7,205.6 160.8,205.6 160.8,204.7 162.6,204.7 162.6,203.7 164.6,203.7 164.6,202.7 166.7,202.7 166.7,201.8 168.7,201.8 168.7,199.8 170.6,199.8 170.6,198.8 172.6,198.8 172.6,197.9 174.4,197.9 174.4,196.9 176.4,196.9 176.4,195.9 178.4,195.9 178.4,194.0 180.4,194.0 180.4,193.0 182.3,193.0 182.3,192.0 184.2,192.0 184.2,191.1 186.2,191.1 186.2,189.1 188.3,189.1 188.3,188.1 190.1,188.1 190.1,187.2 192.1,187.2 192.1,186.2 194.0,186.2 194.0,185.2 196.0,185.2 196.0,183.3 198.0,183.3 198.0,182.3 200.0,182.3 200.0,181.3 202.0,181.3 202.0,180.4 204.0,180.4 204.0,179.4 206.1,179.4 206.1,177.4 207.9,177.4 207.9,176.5 209.9,176.5 209.9,175.5 211.9,175.5 211.9,174.5 213.9,174.5 213.9,172.6 215.9,172.6 215.9,171.6 217.9,171.6 217.9,170.6 219.9,170.6 219.9,169.7 221.8,169.7 221.8,168.7 223.8,168.7 223.8,166.7 225.9,166.7 225.9,165.8 227.7,165.8 227.7,164.8 229.7,164.8 229.7,163.8 231.8,163.8 231.8,162.9 233.7,162.9 233.7,160.9 235.6,160.9 235.6,159.9 237.6,159.9 237.6,159.0 239.7,159.0 239.7,158.0 241.5,158.0 241.5,156.0 243.6,156.0 243.6,155.1 245.5,155.1 245.5,154.1 247.5,154.1 247.5,153.1 249.4,153.1 249.4,152.2 251.4,152.2 251.4,150.2 253.3,150.2 253.3,149.2 255.3,149.2 255.3,148.3 257.3,148.3 257.3,147.3 259.3,147.3 259.3,146.3 261.2,146.3 261.2,144.4 263.2,144.4 263.2,143.4 265.2,143.4 265.2,142.4 267.1,142.4 267.1,141.5 269.1,141.5 269.1,140.5 271.0,140.5 271.0,138.5 273.1,138.5 273.1,137.6 275.0,137.6 275.0,136.6 276.9,136.6 276.9,135.6 278.9,135.6 278.9,133.7 280.9,133.7 280.9,132.7 282.9,132.7 282.9,131.7 284.9,131.7 284.9,130.8 286.8,130.8 286.8,129.8 288.7,129.8 288.7,127.8 290.7,127.8 290.7,126.9 292.6,126.9 292.6,125.9 294.6,125.9 294.6,124.9 296.5,124.9 296.5,124.0 298.4,124.0 298.4,122.0 300.4,122.0 300.4,121.0 302.3,121.0 302.3,120.1 304.4,120.1 304.4,119.1 306.4,119.1 306.4,118.1 308.4,118.1 308.4,116.2 310.5,116.2 310.5,115.2 312.3,115.2 312.3,114.2 314.3,114.2 314.3,113.3 316.3,113.3 316.3,111.3 318.4,111.3 318.4,110.3 320.3,110.3 320.3,109.4 322.2,109.4 322.2,108.4 324.2,108.4 324.2,107.4 326.3,107.4 326.3,105.5 328.2,105.5 328.2,104.5 330.2,104.5 330.2,103.5 332.2,103.5 332.2,102.6 334.1,102.6 334.1,101.6 336.0,101.6 336.0,99.6 338.0,99.6 338.0,98.7 340.0,98.7 340.0,97.7 341.9,97.7 341.9,96.7 344.0,96.7 344.0,94.8 346.0,94.8 346.0,93.8 347.9,93.8 347.9,92.8 349.9,92.8 349.9,91.9 351.8,91.9 351.8,90.9 353.7,90.9 353.7,88.9 355.7,88.9 355.7,88.0 357.6,88.0 357.6,87.0 359.7,87.0 359.7,86.0 361.5,86.0 361.5,85.1 363.6,85.1 363.6,83.1 365.5,83.1 365.5,82.1 367.4,82.1 367.4,81.2 369.5,81.2 369.5,80.2 371.4,80.2 371.4,79.2 373.4,79.2 373.4,77.3 375.4,77.3 375.4,76.3 377.5,76.3 377.5,75.3 379.4,75.3 379.4,74.4 381.4,74.4 381.4,72.4 383.2,72.4 383.2,71.4 385.2,71.4 385.2,70.5 387.2,70.5 387.2,69.5 389.2,69.5 389.2,68.5 391.1,68.5 391.1,66.6 393.0,66.6 393.0,65.6 395.1,65.6 395.1,64.6 397.0,64.6 397.0,63.7 398.9,63.7 398.9,62.7 401.0,62.7 401.0,60.7 403.0,60.7 403.0,59.8 404.9,59.8 404.9,58.8 407.0,58.8 407.0,57.8 409.0,57.8 409.0,56.8 410.9,56.8 410.9,54.9 412.9,54.9 412.9,53.9 414.7,53.9 414.7,53.0 416.7,53.0 416.7,52.0 418.7,52.0 418.7,50.0 420.7,50.0 420.7,49.1 422.6,49.1 422.6,48.1 424.6,48.1 424.6,47.1 426.6,47.1 426.6,46.1 428.7,46.1 428.7,44.2 430.6,44.2 430.6,43.2 432.7,43.2 432.7,42.3 434.6,42.3 434.6,41.3 436.6,41.3 436.6,39.3 438.6,39.3 438.6,38.4 440.5,38.4 440.5,37.4 442.5,37.4 442.5,36.4 444.4,36.4 444.4,35.5 446.4,35.5 446.4,33.5 448.3,33.5 448.3,32.5 450.3,32.5 450.3,31.6 452.2,31.6 452.2,30.6 454.1,30.6 454.1,29.6 456.1,29.6 456.1,27.7 458.0,27.7 458.0,26.7 460.1,26.7 460.1,25.7 461.9,25.7 461.9,24.8 463.9,24.8 463.9,23.8 466.0,23.8 466.0,21.8 468.0,21.8 468.0,20.9 470.0,20.9 470.0,19.9 471.9,19.9 471.9,18.9 473.9,18.9 473.9,17.9 475.9,17.9 475.9,16.0 500.0,16.0"/><polyline class="tr" style="stroke:var(--gn2)" points="44.0,185.2 64.0,185.2 64.0,184.3 65.9,184.3 65.9,183.3 69.8,183.3 69.8,182.3 71.8,182.3 71.8,181.3 73.7,181.3 73.7,180.4 75.8,180.4 75.8,179.4 77.8,179.4 77.8,178.4 81.8,178.4 81.8,177.4 83.8,177.4 83.8,176.5 85.7,176.5 85.7,175.5 87.8,175.5 87.8,174.5 89.8,174.5 89.8,173.6 93.7,173.6 93.7,172.6 95.6,172.6 95.6,171.6 97.6,171.6 97.6,170.6 99.7,170.6 99.7,169.7 101.7,169.7 101.7,168.7 105.6,168.7 105.6,167.7 107.8,167.7 107.8,166.7 109.6,166.7 109.6,165.8 111.6,165.8 111.6,164.8 113.5,164.8 113.5,163.8 117.5,163.8 117.5,162.9 119.4,162.9 119.4,161.9 121.4,161.9 121.4,160.9 123.3,160.9 123.3,159.9 125.3,159.9 125.3,159.0 129.1,159.0 129.1,158.0 131.1,158.0 131.1,157.0 133.0,157.0 133.0,156.0 135.0,156.0 135.0,155.1 139.0,155.1 139.0,154.1 141.0,154.1 141.0,153.1 142.9,153.1 142.9,152.2 145.0,152.2 145.0,151.2 146.9,151.2 146.9,150.2 150.9,150.2 150.9,149.2 152.9,149.2 152.9,148.3 154.8,148.3 154.8,147.3 156.8,147.3 156.8,146.3 158.7,146.3 158.7,145.3 162.6,145.3 162.6,144.4 164.6,144.4 164.6,143.4 166.7,143.4 166.7,142.4 168.7,142.4 168.7,141.5 170.6,141.5 170.6,140.5 174.4,140.5 174.4,139.5 176.4,139.5 176.4,138.5 178.4,138.5 178.4,137.6 180.4,137.6 180.4,136.6 184.2,136.6 184.2,135.6 186.2,135.6 186.2,134.7 188.3,134.7 188.3,133.7 190.1,133.7 190.1,132.7 192.1,132.7 192.1,131.7 196.0,131.7 196.0,130.8 198.0,130.8 198.0,129.8 200.0,129.8 200.0,128.8 202.0,128.8 202.0,127.8 204.0,127.8 204.0,126.9 208.0,126.9 208.0,125.9 209.9,125.9 209.9,124.9 211.9,124.9 211.9,124.0 213.9,124.0 213.9,123.0 215.9,123.0 215.9,122.0 219.9,122.0 219.9,121.0 221.8,121.0 221.8,120.1 223.8,120.1 223.8,119.1 225.9,119.1 225.9,118.1 227.8,118.1 227.8,117.1 231.8,117.1 231.8,116.2 233.7,116.2 233.7,115.2 235.6,115.2 235.6,114.2 237.7,114.2 237.7,113.3 239.7,113.3 239.7,112.3 243.6,112.3 243.6,111.3 245.5,111.3 245.5,110.3 247.5,110.3 247.5,109.4 249.4,109.4 249.4,108.4 253.3,108.4 253.3,107.4 255.3,107.4 255.3,106.4 257.3,106.4 257.3,105.5 259.3,105.5 259.3,104.5 261.3,104.5 261.3,103.5 265.2,103.5 265.2,102.6 267.2,102.6 267.2,101.6 269.1,101.6 269.1,100.6 271.0,100.6 271.0,99.6 273.1,99.6 273.1,98.7 276.9,98.7 276.9,97.7 279.0,97.7 279.0,96.7 280.9,96.7 280.9,95.7 282.9,95.7 282.9,94.8 284.9,94.8 284.9,93.8 288.7,93.8 288.7,92.8 290.7,92.8 290.7,91.9 292.6,91.9 292.6,90.9 294.6,90.9 294.6,89.9 298.4,89.9 298.4,88.9 300.4,88.9 300.4,88.0 302.4,88.0 302.4,87.0 304.4,87.0 304.4,86.0 306.4,86.0 306.4,85.1 310.5,85.1 310.5,84.1 312.3,84.1 312.3,83.1 314.3,83.1 314.3,82.1 316.3,82.1 316.3,81.2 318.4,81.2 318.4,80.2 322.3,80.2 322.3,79.2 324.2,79.2 324.2,78.2 326.3,78.2 326.3,77.3 328.2,77.3 328.2,76.3 330.2,76.3 330.2,75.3 334.1,75.3 334.1,74.4 336.0,74.4 336.0,73.4 338.0,73.4 338.0,72.4 340.0,72.4 340.0,71.4 341.9,71.4 341.9,70.5 346.0,70.5 346.0,69.5 347.9,69.5 347.9,68.5 349.9,68.5 349.9,67.5 351.8,67.5 351.8,66.6 355.7,66.6 355.7,65.6 357.6,65.6 357.6,64.6 359.7,64.6 359.7,63.7 361.5,63.7 361.5,62.7 363.6,62.7 363.6,61.7 367.4,61.7 367.4,60.7 369.5,60.7 369.5,59.8 371.4,59.8 371.4,58.8 373.5,58.8 373.5,57.8 375.4,57.8 375.4,56.8 379.4,56.8 379.4,55.9 381.4,55.9 381.4,54.9 383.2,54.9 383.2,53.9 385.3,53.9 385.3,53.0 389.2,53.0 389.2,52.0 391.1,52.0 391.1,51.0 393.0,51.0 393.0,50.0 395.1,50.0 395.1,49.1 397.0,49.1 397.0,48.1 401.0,48.1 401.0,47.1 403.0,47.1 403.0,46.1 405.0,46.1 405.0,45.2 407.0,45.2 407.0,44.2 409.0,44.2 409.0,43.2 412.9,43.2 412.9,42.3 414.8,42.3 414.8,41.3 416.7,41.3 416.7,40.3 418.7,40.3 418.7,39.3 420.7,39.3 420.7,38.4 424.6,38.4 424.6,37.4 426.6,37.4 426.6,36.4 428.7,36.4 428.7,35.5 430.6,35.5 430.6,34.5 432.7,34.5 432.7,33.5 436.7,33.5 436.7,32.5 438.6,32.5 438.6,31.6 440.5,31.6 440.5,30.6 442.5,30.6 442.5,29.6 444.4,29.6 444.4,28.6 448.3,28.6 448.3,27.7 450.3,27.7 450.3,26.7 452.2,26.7 452.2,25.7 454.2,25.7 454.2,24.8 458.0,24.8 458.0,23.8 460.1,23.8 460.1,22.8 461.9,22.8 461.9,21.8 463.9,21.8 463.9,20.9 466.0,20.9 466.0,19.9 470.0,19.9 470.0,18.9 471.9,18.9 471.9,17.9 474.0,17.9 474.0,17.0 475.9,17.0 475.9,16.0 500.0,16.0"/><polyline class="tr" style="stroke:var(--fuel)" points="44.0,192.0 64.0,192.0 64.0,191.1 65.9,191.1 65.9,190.1 69.8,190.1 69.8,189.1 71.8,189.1 71.8,188.1 73.7,188.1 73.7,187.2 75.8,187.2 75.8,186.2 77.9,186.2 77.9,185.2 79.7,185.2 79.7,184.3 83.8,184.3 83.8,183.3 85.7,183.3 85.7,182.3 87.8,182.3 87.8,181.3 89.8,181.3 89.8,180.4 91.7,180.4 91.7,179.4 93.7,179.4 93.7,178.4 95.6,178.4 95.6,177.4 99.7,177.4 99.7,176.5 101.7,176.5 101.7,175.5 103.6,175.5 103.6,174.5 105.6,174.5 105.6,173.6 107.8,173.6 107.8,172.6 109.6,172.6 109.6,171.6 113.5,171.6 113.5,170.6 115.5,170.6 115.5,169.7 117.5,169.7 117.5,168.7 119.4,168.7 119.4,167.7 121.4,167.7 121.4,166.7 123.3,166.7 123.3,165.8 127.2,165.8 127.2,164.8 129.1,164.8 129.1,163.8 131.1,163.8 131.1,162.9 133.0,162.9 133.0,161.9 135.0,161.9 135.0,160.9 137.0,160.9 137.0,159.9 139.0,159.9 139.0,159.0 142.9,159.0 142.9,158.0 145.0,158.0 145.0,157.0 146.9,157.0 146.9,156.0 148.9,156.0 148.9,155.1 150.9,155.1 150.9,154.1 152.9,154.1 152.9,153.1 156.8,153.1 156.8,152.2 158.7,152.2 158.7,151.2 160.8,151.2 160.8,150.2 162.6,150.2 162.6,149.2 164.6,149.2 164.6,148.3 166.7,148.3 166.7,147.3 170.6,147.3 170.6,146.3 172.7,146.3 172.7,145.3 174.4,145.3 174.4,144.4 176.4,144.4 176.4,143.4 178.4,143.4 178.4,142.4 180.4,142.4 180.4,141.5 184.2,141.5 184.2,140.5 186.2,140.5 186.2,139.5 188.3,139.5 188.3,138.5 190.1,138.5 190.1,137.6 192.1,137.6 192.1,136.6 194.0,136.6 194.0,135.6 198.0,135.6 198.0,134.7 200.0,134.7 200.0,133.7 202.0,133.7 202.0,132.7 204.0,132.7 204.0,131.7 206.1,131.7 206.1,130.8 208.0,130.8 208.0,129.8 211.9,129.8 211.9,128.8 213.9,128.8 213.9,127.8 215.9,127.8 215.9,126.9 217.9,126.9 217.9,125.9 219.9,125.9 219.9,124.9 221.8,124.9 221.8,124.0 223.8,124.0 223.8,123.0 227.8,123.0 227.8,122.0 229.7,122.0 229.7,121.0 231.8,121.0 231.8,120.1 233.7,120.1 233.7,119.1 235.6,119.1 235.6,118.1 237.7,118.1 237.7,117.1 242.2,117.1 242.2,116.2 243.6,116.2 243.6,115.2 245.5,115.2 245.5,114.2 247.5,114.2 247.5,113.3 249.4,113.3 249.4,112.3 251.4,112.3 251.4,111.3 255.4,111.3 255.4,110.3 257.3,110.3 257.3,109.4 259.3,109.4 259.3,108.4 261.3,108.4 261.3,107.4 263.2,107.4 263.2,106.4 265.2,106.4 265.2,105.5 267.2,105.5 267.2,104.5 271.0,104.5 271.0,103.5 273.1,103.5 273.1,102.6 275.0,102.6 275.0,101.6 276.9,101.6 276.9,100.6 279.0,100.6 279.0,99.6 280.9,99.6 280.9,98.7 284.9,98.7 284.9,97.7 286.8,97.7 286.8,96.7 288.7,96.7 288.7,95.7 290.7,95.7 290.7,94.8 292.6,94.8 292.6,93.8 294.6,93.8 294.6,92.8 298.4,92.8 298.4,91.9 300.4,91.9 300.4,90.9 302.4,90.9 302.4,89.9 304.4,89.9 304.4,88.9 306.4,88.9 306.4,88.0 308.4,88.0 308.4,87.0 312.3,87.0 312.3,86.0 314.3,86.0 314.3,85.1 316.3,85.1 316.3,84.1 318.4,84.1 318.4,83.1 320.3,83.1 320.3,82.1 322.3,82.1 322.3,81.2 326.3,81.2 326.3,80.2 328.2,80.2 328.2,79.2 330.2,79.2 330.2,78.2 332.2,78.2 332.2,77.3 334.1,77.3 334.1,76.3 336.0,76.3 336.0,75.3 340.0,75.3 340.0,74.4 341.9,74.4 341.9,73.4 344.0,73.4 344.0,72.4 346.0,72.4 346.0,71.4 347.9,71.4 347.9,70.5 349.9,70.5 349.9,69.5 351.8,69.5 351.8,68.5 355.7,68.5 355.7,67.5 357.6,67.5 357.6,66.6 359.7,66.6 359.7,65.6 361.5,65.6 361.5,64.6 363.7,64.6 363.7,63.7 365.5,63.7 365.5,62.7 369.5,62.7 369.5,61.7 371.4,61.7 371.4,60.7 373.5,60.7 373.5,59.8 375.4,59.8 375.4,58.8 377.5,58.8 377.5,57.8 379.4,57.8 379.4,56.8 383.2,56.8 383.2,55.9 385.3,55.9 385.3,54.9 387.2,54.9 387.2,53.9 389.2,53.9 389.2,53.0 391.1,53.0 391.1,52.0 393.0,52.0 393.0,51.0 397.0,51.0 397.0,50.0 398.9,50.0 398.9,49.1 401.0,49.1 401.0,48.1 403.0,48.1 403.0,47.1 405.0,47.1 405.0,46.1 407.0,46.1 407.0,45.2 410.9,45.2 410.9,44.2 412.9,44.2 412.9,43.2 414.8,43.2 414.8,42.3 416.7,42.3 416.7,41.3 418.7,41.3 418.7,40.3 420.7,40.3 420.7,39.3 422.6,39.3 422.6,38.4 426.6,38.4 426.6,37.4 428.7,37.4 428.7,36.4 430.6,36.4 430.6,35.5 432.7,35.5 432.7,34.5 434.6,34.5 434.6,33.5 436.7,33.5 436.7,32.5 440.5,32.5 440.5,31.6 442.5,31.6 442.5,30.6 444.4,30.6 444.4,29.6 446.4,29.6 446.4,28.6 448.3,28.6 448.3,27.7 450.3,27.7 450.3,26.7 454.2,26.7 454.2,25.7 456.1,25.7 456.1,24.8 458.0,24.8 458.0,23.8 460.1,23.8 460.1,22.8 461.9,22.8 461.9,21.8 463.9,21.8 463.9,20.9 468.0,20.9 468.0,19.9 470.0,19.9 470.0,18.9 471.9,18.9 471.9,17.9 474.0,17.9 474.0,17.0 475.9,17.0 475.9,16.0 500.0,16.0"/></svg>
+      <p class="note">Real output from the tap: three addresses updated every ~24 ms over five seconds.</p>
+    </figure>
+  </div>
+  <figure class="wide diagram">
+    <span class="caps">Architecture</span>
+    <svg viewBox="-20 -4 1130 434" role="img" aria-label="Two routines write the DMX buffer through one shared store; the tap hooks that store and drops writes whose caller is the flash injector"><defs><marker id="ah-eos" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="rg" x="-14" y="20" width="926" height="400"/><text class="lb" x="-14" y="10" text-anchor="start">Eos process</text><rect class="bx" x="0" y="130" width="160" height="56"/><text class="t" x="14" y="155.0">Show model</text><text class="s" x="14" y="173.0">cues · subs · live</text><rect class="bx" x="186" y="130" width="160" height="56"/><text class="t" x="200" y="155.0">Frame dispatch</text><text class="s" x="200" y="173.0">levels per slot</text><polyline class="w" points="160,158 186,158" marker-end="url(#ah-eos)"/><rect class="bx hl" x="372" y="40" width="160" height="56"/><text class="t" x="386" y="65.0">Normal level path</text><text class="s hl" x="386" y="83.0">real level changes</text><rect class="bx bad" x="372" y="220" width="160" height="56"/><text class="t" x="386" y="245.0">Flash injector</text><text class="s bad" x="386" y="263.0">watermark · ~60 s</text><polyline class="w" points="346,158 359,158 359,68 372,68" marker-end="url(#ah-eos)"/><polyline class="w" points="359,158 359,248 372,248" marker-end="url(#ah-eos)"/><rect class="bx hl" x="558" y="130" width="160" height="56"/><text class="t" x="572" y="155.0">Slot writer</text><text class="s hl" x="572" y="173.0">one shared store</text><polyline class="w" points="532,68 545,68 545,158 558,158" marker-end="url(#ah-eos)"/><polyline class="w" points="532,248 545,248 545,158"/><rect class="bx" x="744" y="130" width="160" height="56"/><text class="t" x="758" y="155.0">Universe buffer</text><text class="s" x="758" y="173.0">512 bytes · ~44 Hz</text><polyline class="w" points="718,158 744,158" marker-end="url(#ah-eos)"/><rect class="bx" x="930" y="130" width="160" height="56"/><text class="t" x="944" y="155.0">Network</text><text class="s" x="944" y="173.0">skipped offline</text><polyline class="w" points="904,158 930,158" marker-end="url(#ah-eos)"/><polyline class="w hl" points="638,186 638,330" marker-end="url(#ah-eos)"/><text class="s hl" x="648" y="262" text-anchor="start">inline hook</text><rect class="bx hl" x="558" y="330" width="160" height="56"/><text class="t" x="572" y="355.0">Read caller</text><text class="s hl" x="572" y="373.0">return address</text><rect class="bx hl" x="744" y="330" width="160" height="56"/><text class="t" x="758" y="355.0">Caller check</text><text class="s hl" x="758" y="373.0">flash → drop</text><rect class="bx" x="930" y="330" width="160" height="56"/><text class="t" x="944" y="355.0">Live log</text><text class="s" x="944" y="373.0">print on change</text><polyline class="w hl" points="718,358 744,358" marker-end="url(#ah-eos)"/><polyline class="w hl" points="904,358 930,358" marker-end="url(#ah-eos)"/></svg>
+  </figure>
+</article>
+
+<article class="project" id="gater" style="--accent: var(--lox)">
+  <header>
+    <span class="caps">Board + firmware</span>
+    <h2>Gater.link</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>A home automation device that puts a landline-controlled gate on Wi-Fi. The gate's call box expects a phone line, so the board acts as one: an ESP32 drives a telephone modem chip and a hook switch to send the open command over the line.</p>
+      <ul>
+        <li>I wrote the CMX865A driver: C-BUS register reads and writes over SPI for reset, power-up and DTMF transmit.</li>
+        <li>The modem couples to the line through an isolation transformer, with TVS protection at the jack.</li>
+        <li>The hook switch is an optocoupler driving a MOSFET across tip and ring, so the ESP32 never touches the line.</li>
+      </ul>
+    </div>
+    <figure class="visual">
+      <img src="img/gater-board.png" alt="3D render of the Gater.link board: ESP32-S3 module, phone jacks and modem chip" loading="lazy">
+    </figure>
+  </div>
+  <div class="wide pair">
+  <figure class="cbus">
+    <span class="caps">C-BUS write</span>
+    <div class="cbus-wire">
+      <div><span class="caps">Address</span><b class="num">0xE1</b><em>Transmit Mode register</em></div>
+      <div><span class="caps">MSB</span><b class="num" id="cbus-msb"></b><em>bits 15–8</em></div>
+      <div><span class="caps">LSB</span><b class="num" id="cbus-lsb"></b><em>bits 7–0</em></div>
+    </div>
+    <div class="packet bits" id="cbus"></div>
+    <div class="packet-legend" id="cbus-legend"></div>
+    <p class="note">Chip select low, the address byte, then 16 data bits MSB first. Power-up is two writes to 0xE0 (General Control): set the power-up and reset bits, wait 20 ms, then clear reset.</p>
+  </figure>
+  <figure class="sheets one">
+    <a href="img/gater-sch.png" target="_blank" rel="noopener"><img src="img/gater-sch.png" alt="Gater.link schematic: USB-C power, ESP32-S3 module, CMX865A modem with crystal, line transformer, optocoupled hook switch and line protection" loading="lazy"><span class="caps">Schematic</span></a>
+  </figure>
+  </div>
+</article>
+
+<article class="project" id="gradescope" style="--accent: var(--ink-3)">
+  <header>
+    <span class="caps">Tool</span>
+    <h2>Gradescope → Calendar</h2>
+  </header>
+  <div class="body">
+    <div class="text">
+      <p>It mirrors every Gradescope assignment into Google Calendar and keeps it in sync. Deadlines move when Gradescope changes them, and each event flips to submitted when I turn it in. It runs headless on GitHub Actions every 30 minutes.</p>
+    </div>
+    <figure class="visual">
+      <span class="caps">Calendar</span>
+      <div class="cal" id="cal">
+        <div class="row"><span class="d">MON 12</span><button class="ev done" type="button">✅ Project 2 checkpoint (Submitted)</button></div>
+        <div class="row"><span class="d">WED 14</span><button class="ev" type="button">⬜ Homework 7 (Due)</button></div>
+        <div class="row"><span class="d">FRI 16</span><button class="ev" type="button">⬜ Lab 8 report (Due)</button></div>
+      </div>
+    </figure>
+  </div>
+  <figure class="wide diagram">
+    <span class="caps">Pipeline</span>
+    <svg viewBox="0 0 1100 140" role="img" aria-label="Sync pipeline from GitHub Actions to Google Calendar"><defs><marker id="ah-gs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="bx" x="0" y="30" width="200" height="64"/><text class="t" x="14" y="59.0">GitHub Actions</text><text class="s" x="14" y="77.0">cron · every 30 min</text><rect class="bx" x="290" y="30" width="230" height="64"/><text class="t" x="304" y="59.0">gradescope.py</text><text class="s" x="304" y="77.0">log in · scrape assignments</text><rect class="bx hl" x="610" y="30" width="230" height="64"/><text class="t" x="624" y="59.0">calendar_sync.py</text><text class="s hl" x="624" y="77.0">upsert by gradescope_id</text><rect class="bx" x="930" y="30" width="170" height="64"/><text class="t" x="944" y="59.0">Google Calendar</text><text class="s" x="944" y="77.0">⬜ Due → ✅ Submitted</text><polyline class="w" points="200,62 290,62" marker-end="url(#ah-gs)"/><polyline class="w" points="520,62 610,62" marker-end="url(#ah-gs)"/><polyline class="w" points="840,62 930,62" marker-end="url(#ah-gs)"/><text class="s hl" x="725" y="122" text-anchor="middle">re-runs update events in place, never duplicate</text></svg>
+  </figure>
+</article>
+
+</main>
+
+<footer>
+  <span class="caps">Theo Parker · 2026</span>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
