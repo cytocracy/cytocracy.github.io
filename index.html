@@ -6,7 +6,7 @@
   <title>Theo Parker — Engineering</title>
   <meta name="description" content="Avionics, embedded firmware, RF and controls work by Theo Parker.">
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -162,24 +162,30 @@ Parker</span><span class="cursor" aria-hidden="true"></span></h1>
   </div>
 </article>
 
-<article class="project" id="mpc-tire" style="--accent: var(--gn2)">
+<article class="project" id="mpc-barc" style="--accent: var(--gn2)">
   <header>
     <span class="caps">MPC Lab</span>
-    <h2>Race car tire identification</h2>
+    <h2>BARC vehicle modeling</h2>
   </header>
   <div class="body">
     <div class="text">
-      <p>I fitted a Pacejka magic-formula tire model to data from the Berkeley Autonomous Race Car, repeating runs across friction and load conditions. The fitted model feeds the vehicle model the car's MPC controllers plan with.</p>
-      <div class="readouts">
-        <div><span class="caps">B</span><div class="v">5.00</div></div>
-        <div><span class="caps">C</span><div class="v">1.67</div></div>
-        <div><span class="caps">μ</span><div class="v">0.92</div></div>
-      </div>
+      <p>The Berkeley Autonomous Race Car is the lab's 1/10-scale test car for its MPC controllers. A controller can only plan as well as its model of the car, so I identified the pieces that turn commands into motion, using OptiTrack motion capture as ground truth.</p>
+      <ul>
+        <li>Throttle and steering maps: what acceleration and steering angle each PWM command actually produces, with separate fits for forward and reverse around the deadband.</li>
+        <li>Lateral tire model: a Pacejka magic-formula fit of side force against slip angle, repeated across friction and load conditions.</li>
+        <li>I wrote the open-loop test controller and launch files that drive the identification runs, and added the fitted tire model to the simulator.</li>
+      </ul>
     </div>
-    <figure class="visual">
-      <img class="invert" src="img/barc-tire-high.png" alt="Measured lateral force against slip angle, with the fitted magic-formula curve" loading="lazy">
-      <figcaption class="caps">Tire curve</figcaption>
-    </figure>
+    <div class="visual stack">
+      <figure>
+        <img class="invert" src="img/barc-throttle.png" alt="Measured acceleration against throttle PWM, with linear fits for forward and reverse" loading="lazy">
+        <figcaption class="caps">Throttle map</figcaption>
+      </figure>
+      <figure>
+        <img class="invert" src="img/barc-tire-high.png" alt="Measured lateral force against slip angle, with the fitted magic-formula curve" loading="lazy">
+        <figcaption class="caps">Tire curve</figcaption>
+      </figure>
+    </div>
   </div>
 </article>
 

@@ -300,3 +300,6 @@ footer { max-width: 1280px; margin: 0 auto; padding: 48px var(--gutter); border-
   .wide.pair img { min-width: 0; }
   .math .eq { font-size: 19px; }
 }
+
+/* a column holding more than one figure */
+.visual.stack { display: grid; gap: 48px; align-content: start; }
