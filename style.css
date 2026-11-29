@@ -159,10 +159,11 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
 footer { max-width: 1280px; margin: 0 auto; padding: 48px var(--gutter); border-top: 1px solid var(--line); }
 
 @media (max-width: 860px) {
-  .landing { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 42svh; }
+  .landing { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .landing-photo { order: -1; }
-  .landing-text { padding: 24px 16px 64px; }
-  .scroll { left: 16px; bottom: 20px; }
+  .landing-text { padding: 28px 16px 24px; }
+  .boot { display: none; }
+  .scroll { position: static; margin-top: 20px; }
   .intro { padding: 96px 0 72px; }
   .project { padding: 88px 0; }
   .project header { margin-bottom: 36px; }
