@@ -85,7 +85,7 @@ figure { margin: 0; }
 .typed span#typed { white-space: pre-wrap; }
 .cursor { display: inline-block; width: .08em; height: .78em; margin-left: .04em; background: var(--ink); vertical-align: -.02em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.landing-sub { margin-top: 3vh; }
+.landing-sub { margin-top: 3vh; line-height: 2; }
 .scroll { position: absolute; left: 5vw; bottom: 28px; text-decoration: none; }
 .scroll:hover { color: var(--ink); }
 .landing-photo { overflow: hidden; min-width: 0; }
@@ -108,7 +108,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
 .project ul { list-style: none; margin-top: 32px; display: grid; gap: 16px; max-width: 52ch; }
 .project li { color: var(--ink-2); padding-left: 24px; position: relative; }
 .project li::before { content: ""; position: absolute; left: 0; top: .85em; width: 10px; height: 1px; background: var(--accent); }
-.visual > .caps { display: block; margin-bottom: 20px; }
+.visual > .caps, .visual.stack > figure > .caps:first-child, .side > figure > .caps:first-child { display: block; margin-bottom: 20px; }
 .visual figcaption { margin-top: 16px; }
 .wide { margin-top: 72px; }
 
@@ -168,7 +168,6 @@ footer { max-width: 1280px; margin: 0 auto; padding: 48px var(--gutter); border-
   .project header { margin-bottom: 36px; }
   .project .body { grid-template-columns: minmax(0, 1fr); }
   .wide { margin-top: 48px; overflow-x: auto; }
-  .wide img { min-width: 720px; }
   .readouts .v { font-size: 24px; }
   .flow .step { padding: 14px 16px; }
 }
@@ -303,3 +302,50 @@ footer { max-width: 1280px; margin: 0 auto; padding: 48px var(--gutter); border-
 
 /* a column holding more than one figure */
 .visual.stack { display: grid; gap: 48px; align-content: start; }
+
+/* skills row under each project title: what a recruiter scans for */
+.project .stack { margin-top: 14px; font: 12px var(--mono); letter-spacing: .06em; color: var(--ink-3); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--ink-2); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+/* photos and video: real hardware, kept at their own aspect */
+.visual .photo, .visual .clip { border: 1px solid var(--line-strong); }
+.visual .clip { width: auto; max-width: 100%; max-height: 640px; display: block; }
+.visual .photo { max-height: 340px; width: auto; max-width: 100%; }
+.visual figcaption { margin-top: 14px; }
+
+/* Gater: prototype photo and schematic at one shared height, then the C-BUS word full width */
+.strip { display: flex; gap: 24px; align-items: flex-start; }
+.strip a { display: block; text-decoration: none; min-width: 0; }
+.strip img { height: 380px; width: auto; max-width: 100%; object-fit: contain; border: 1px solid var(--line-strong); display: block; }
+.strip .caps { display: block; margin-top: 14px; }
+.cbus.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 72px); align-items: start; }
+.cbus.split > .caps { grid-column: 1 / -1; }
+.cbus.split .cbus-wire, .cbus.split .packet.bits { grid-column: 1; }
+.cbus.split .packet-legend { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; }
+.cbus.split .note { grid-column: 2; margin-top: 12px; }
+@media (max-width: 1100px) {
+  .strip img { height: 300px; }
+}
+@media (max-width: 860px) {
+  .strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .strip img { height: auto; width: 100%; }
+  .strip a:first-child { max-width: 300px; }
+  .cbus.split { grid-template-columns: minmax(0, 1fr); }
+  .cbus.split .packet-legend, .cbus.split .note { grid-column: 1; grid-row: auto; }
+  .cbus.split .packet-legend { margin-top: 28px; }
+}
+
+/* full-width photo inside a project */
+.shot img { width: 100%; border: 1px solid var(--line-strong); }
+.shot figcaption { margin-top: 14px; }
+
+/* half-width diagram beside a photo: the vertical drawing is used at every width */
+.side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
+.diagram.narrow svg:not(.m) { display: none; }
+.diagram.narrow svg.m { display: block; max-width: 380px; }
+.diagram.narrow svg.m .t { font-size: 15px; }
+.diagram.narrow svg.m .s { font-size: 12px; }
+.diagram.narrow > .caps::after { content: none; }
+@media (max-width: 860px) { .side { grid-template-columns: minmax(0, 1fr); } }

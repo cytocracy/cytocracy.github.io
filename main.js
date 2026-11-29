@@ -105,3 +105,6 @@ document.querySelectorAll('#cal .ev').forEach((ev) => {
     }
   }
 }
+
+// ── Respect reduced motion: no autoplaying video
+if (reduced) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
