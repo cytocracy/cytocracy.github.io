@@ -108,3 +108,13 @@ document.querySelectorAll('#cal .ev').forEach((ev) => {
 
 // ── Respect reduced motion: no autoplaying video
 if (reduced) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+
+// ── Gradescope: live count of people who opened the public setup page (GoatCounter)
+fetch('https://theoparker.goatcounter.com/counter/' + encodeURIComponent('/gradescope/') + '.json')
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then(({ count }) => {
+    const el = document.getElementById('gs-users');
+    el.textContent = `● ${count} visitors`;
+    el.hidden = false;
+  })
+  .catch(() => {}); // counter off or blocked: leave the line hidden
