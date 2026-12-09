@@ -154,14 +154,17 @@ out['ah-eos'] = d.svg('-16 -4 402 522', 'Two routines write the DMX buffer throu
 
 # 7. gradescope
 d = D('ah-gs-m')
-steps = [('GitHub Actions', 'cron · every 30 min', ''), ('gradescope.py', 'log in · scrape assignments', ''),
+d.box(0, 0, 140, 56, 'Setup page', ['one-time setup'])
+d.box(160, 0, 140, 56, 'cron-job.org', ['every 30 min'])
+steps = [('GitHub Actions', "in each user's copy", ''), ('gradescope.py', 'log in · scrape assignments', ''),
          ('calendar_sync.py', 'upsert by gradescope_id', 'hl'), ('Google Calendar', '⬜ Due → ✅ Submitted', '')]
 for i, (t, s_, c) in enumerate(steps):
-    y = i*92
+    y = 92 + i*92
     d.box(0, y, 300, 56, t, [s_], c)
     if i: d.w([(40, y-36), (40, y)])
-d.t(0, 362, 're-runs update events in place,', 's hl'); d.t(0, 378, 'never duplicate', 's hl')
-out['ah-gs'] = d.svg('-4 -4 308 390', 'Sync pipeline from GitHub Actions to Google Calendar')
+d.w([(70, 56), (70, 92)]); d.w([(230, 56), (230, 92)])
+d.t(0, 454, 're-runs update events in place,', 's hl'); d.t(0, 470, 'never duplicate', 's hl')
+out['ah-gs'] = d.svg('-4 -4 308 482', "The setup page and a cron-job.org timer both feed GitHub Actions in each user's copy, which scrapes Gradescope and updates Google Calendar")
 
 html = open(sys.argv[1]).read()
 html = re.sub(r'\n[ \t]*<svg class="m[ "][^\n]*?</svg>', '', html)  # idempotent: drop old mobile svgs
