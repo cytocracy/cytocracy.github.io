@@ -110,7 +110,10 @@ document.querySelectorAll('#cal .ev').forEach((ev) => {
 if (reduced) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 
 // ── Gradescope: live count of people who opened the public setup page (GoatCounter)
-fetch('https://theoparker.goatcounter.com/counter/' + encodeURIComponent('/gradescope/') + '.json')
+// GoatCounter caches each counter URL for 4 h. A different pre-launch start date per
+// 10-minute window is a new URL with the same all-time count, so it stays fresh.
+const gsStart = new Date(Date.UTC(2000, 0, 1) + (Math.floor(Date.now() / 6e5) % 9000) * 864e5).toISOString().slice(0, 10);
+fetch('https://theoparker.goatcounter.com/counter/' + encodeURIComponent('/gradescope/') + '.json?start=' + gsStart)
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then(({ count }) => {
     const el = document.getElementById('gs-users');
