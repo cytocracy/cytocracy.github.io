@@ -213,17 +213,25 @@ Parker</span><span class="cursor" aria-hidden="true"></span></h1>
   </header>
   <div class="body">
     <div class="text">
-      <p>A two-universe lighting node. I designed the board around a CH32V208 RISC-V microcontroller and wrote its bare-metal C firmware. It takes sACN over Ethernet and drives two DMX512 ports, and DIP switches set the universe live.</p>
+      <p>A two-universe lighting node. I designed the board around a CH32V208 RISC-V microcontroller and wrote its bare-metal C firmware. It takes sACN over Ethernet and drives two DMX512 ports, and DIP switches set the universe live. The board is built and working: a fader in Eos moves the DMX on its outputs.</p>
       <ul>
-        <li>Powered over USB-C or PoE, with each DMX output galvanically isolated.</li>
+        <li>Powered over USB-C, with each DMX output galvanically isolated. A PoE input is laid out as a populate option.</li>
         <li>Register-level drivers for DMX timing, Ethernet, the watchdog and fault reporting.</li>
         <li>Multi-source priority and HTP merge, holding the last look when a source drops.</li>
         <li>The parser and merge logic are hardware-free and tested on a laptop under sanitizers.</li>
+        <li>Brought up on the bench: break, mark-after-break and bit timing checked on a scope at the XLR, at 44 frames a second on both ports.</li>
       </ul>
     </div>
-    <figure class="visual">
-      <img src="img/dmx-board.png" alt="3D render of the DMX node board with two XLR outputs and an Ethernet jack" loading="lazy">
-    </figure>
+    <div class="visual stack">
+      <figure>
+        <img src="img/dmx-board.png" alt="3D render of the DMX node board with two XLR outputs and an Ethernet jack" loading="lazy">
+        <figcaption class="caps">Render</figcaption>
+      </figure>
+      <figure>
+        <img src="img/dmx-board.jpg" alt="The assembled DMX node board: two 5-pin XLR outputs, each behind its own isolated supply, with the Ethernet jack, USB-C and the RISC-V microcontroller at the back" loading="lazy">
+        <figcaption class="caps">Built and working</figcaption>
+      </figure>
+    </div>
   </div>
   <figure class="wide diagram">
     <span class="caps">Firmware</span>
@@ -250,6 +258,7 @@ Parker</span><span class="cursor" aria-hidden="true"></span></h1>
         <li>Two routines write the output buffer, both through one shared store: the normal level path and a watermark injector that flashes the whole universe about once a minute.</li>
         <li>A Frida gadget is injected at launch, which the app's own entitlements allow.</li>
         <li>The tap hooks that shared store and reads each write's return address. Writes from the injector are dropped; real level changes are printed the frame they happen.</li>
+        <li>Those levels drive my <a href="#dmx">DMX node</a>: a bench tool streams them out as sACN, so a fader in Offline Eos moves real DMX.</li>
       </ul>
     </div>
     <figure class="visual capture">
